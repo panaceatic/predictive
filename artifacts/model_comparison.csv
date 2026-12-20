@@ -1,0 +1,4 @@
+model,cv_best_f1,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,best_params
+GradientBoosting,0.7704087238981681,0.6624008190427438,0.6738601823708207,0.9001218026796589,0.7707283156613941,0.6948128703706828,"{'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 100, 'subsample': 1.0}"
+ExtraTrees,0.7558969792525856,0.6519068338878935,0.6851292379993287,0.8286642306130735,0.7500918779860345,0.6834606469375568,"{'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 200}"
+RandomForest,0.7147126966238798,0.6490913744561044,0.7286432160804021,0.7064555420219245,0.717377860235003,0.682491033500798,"{'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 200}"

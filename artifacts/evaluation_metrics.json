@@ -1,0 +1,58 @@
+{
+  "selected_model": "GradientBoosting",
+  "selection_metric": "5-fold cross-validation F1 on training split",
+  "test_metrics": {
+    "accuracy": 0.6624008190427438,
+    "precision_class_1": 0.6738601823708207,
+    "recall_class_1": 0.9001218026796589,
+    "f1_class_1": 0.7707283156613941,
+    "roc_auc": 0.6948128703706828
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.6012965964343598,
+      "recall": 0.2569252077562327,
+      "f1-score": 0.36001940805434257,
+      "support": 1444.0
+    },
+    "1": {
+      "precision": 0.6738601823708207,
+      "recall": 0.9001218026796589,
+      "f1-score": 0.7707283156613941,
+      "support": 2463.0
+    },
+    "accuracy": 0.6624008190427438,
+    "macro avg": {
+      "precision": 0.6375783894025903,
+      "recall": 0.5785235052179458,
+      "f1-score": 0.5653738618578683,
+      "support": 3907.0
+    },
+    "weighted avg": {
+      "precision": 0.6470411861864723,
+      "recall": 0.6624008190427438,
+      "f1-score": 0.6189331627091078,
+      "support": 3907.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      371,
+      1073
+    ],
+    [
+      246,
+      2217
+    ]
+  ],
+  "features": [
+    "Engine rpm",
+    "Lub oil pressure",
+    "Fuel pressure",
+    "Coolant pressure",
+    "lub oil temp",
+    "Coolant temp"
+  ],
+  "target": "Engine Condition",
+  "label_note": "Confirm with the dataset owner whether 1 means maintenance required/faulty."
+}
