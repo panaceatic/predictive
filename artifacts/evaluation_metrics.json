@@ -1,6 +1,13 @@
 {
   "selected_model": "GradientBoosting",
   "selection_metric": "5-fold cross-validation F1 on training split",
+  "best_params": {
+    "learning_rate": 0.03,
+    "max_depth": 2,
+    "n_estimators": 100,
+    "subsample": 1.0
+  },
+  "combinations_evaluated": 32,
   "test_metrics": {
     "accuracy": 0.6624008190427438,
     "precision_class_1": 0.6738601823708207,

@@ -29,7 +29,9 @@ with st.form("sensor_form"):
     submitted = st.form_submit_button("Predict engine condition")
 
 if submitted:
-    X = pd.DataFrame([values], columns=features)
+    X = pd.DataFrame([values], columns=features)   # user inputs saved into a dataframe
+    st.write("Input saved as dataframe:")
+    st.dataframe(X)
     prediction = int(model.predict(X)[0])
     st.subheader(f"Predicted class: {prediction}")
     if hasattr(model, "predict_proba"):

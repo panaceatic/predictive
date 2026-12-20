@@ -14,6 +14,7 @@ Machine-learning classification project using six engine sensor measurements and
 ├── artifacts/
 │   ├── best_model.joblib
 │   ├── model_comparison.csv
+│   ├── experiment_log.csv
 │   ├── evaluation_metrics.json
 │   └── model_metadata.json
 ├── app.py
@@ -33,7 +34,7 @@ streamlit run app.py
 
 ## GitHub Actions
 
-The workflow runs on pushes to `main` and via **Actions → Predictive Maintenance ML Pipeline → Run workflow**. It validates the dataset, prepares a stratified 80/20 split, tunes three candidate models using 5-fold stratified cross-validation on the training partition, evaluates the selected model on the held-out test partition, and commits generated model artifacts.
+The workflow has two jobs. **prepare-data** validates the dataset, creates the stratified 80/20 split and uploads `train.csv`/`test.csv` as the workflow artifact `train-test-splits`. **train-and-publish** downloads that artifact, tunes the models, writes every explored parameter combination to `artifacts/experiment_log.csv`, and commits the model outputs. It runs on pushes to `main` and via **Actions → Predictive Maintenance ML Pipeline → Run workflow**. It validates the dataset, prepares a stratified 80/20 split, tunes three candidate models using 5-fold stratified cross-validation on the training partition, evaluates the selected model on the held-out test partition, and commits generated model artifacts.
 
 In GitHub, enable **Settings → Actions → General → Workflow permissions → Read and write permissions**. The workflow also declares `contents: write`; repository/organization policy may still restrict it.
 
