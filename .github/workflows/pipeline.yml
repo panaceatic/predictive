@@ -13,13 +13,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  train-and-publish:
+  # ---------------------------------------------------------------
+  # Job 1: validate the registered dataset, clean, split, and publish
+  #        the train/test splits as a WORKFLOW ARTIFACT
+  # ---------------------------------------------------------------
+  prepare-data:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,16 +40,59 @@ jobs:
       - name: Prepare train and test data
         run: python -m src.prepare_data
 
-      - name: Train, tune and evaluate models
-        run: python -m src.train
+      - name: Upload train/test splits as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: train-test-splits
+          path: |
+            artifacts/data/train.csv
+            artifacts/data/test.csv
+          if-no-files-found: error
 
-      - name: Upload pipeline outputs
+  # ---------------------------------------------------------------
+  # Job 2: download the splits artifact, tune + log every combination,
+  #        evaluate, save the best model and commit it to main
+  # ---------------------------------------------------------------
+  train-and-publish:
+    needs: prepare-data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download train/test splits artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: train-test-splits
+          path: artifacts/data
+
+      - name: Show downloaded files
+        run: ls -l artifacts/data
+
+      - name: Train, tune, log and evaluate models
+        run: python -m src.train --data-dir artifacts/data
+
+      - name: Upload model outputs
         uses: actions/upload-artifact@v4
         with:
           name: predictive-maintenance-artifacts
           path: |
             artifacts/best_model.joblib
             artifacts/model_comparison.csv
+            artifacts/experiment_log.csv
             artifacts/evaluation_metrics.json
             artifacts/model_metadata.json
           if-no-files-found: error
@@ -56,9 +101,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/
+          git add artifacts/best_model.joblib artifacts/model_comparison.csv artifacts/experiment_log.csv artifacts/evaluation_metrics.json artifacts/model_metadata.json
           if ! git diff --cached --quiet; then
             git commit -m "Update predictive maintenance model artifacts [skip ci]"
+            git pull --rebase origin main
             git push origin HEAD:main
           else
             echo "No artifact changes to commit."
